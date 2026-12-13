@@ -1,23 +1,34 @@
 // '큰 나무' 장면. 다섯 세계의 큰 나무를 게임 안에서 같은 자리, 같은 렌즈로 찍어 겹쳐 두었다.
 // 걸음(스크롤)을 옮기면 다음 세계가 나무 줄기에서부터 번져 나오고, 서 있는 동안에도 나무는 바람에 흔들린다.
 // 잎 하나를 고르면 게임의 세 박자대로 건너간다: 어두워지고, 나무가 빛나고, 세계가 바뀐다.
-import { $, clamp, smooth, reduced, small, lite, progress, ticker, emit } from './kit.js';
+import { $, clamp, smooth, reduced, small, progress, ticker, emit } from './kit.js';
 import { chapters } from './data.js';
 import { sound } from './sound.js';
 
 const N = chapters.length;
 // 한 세계에서 다음 세계까지의 걸음 중, 앞뒤로 머무는 몫. 가운데에서만 번진다.
 const HOLD = .27;
-// 번짐이 시작되는 자리(나무 줄기). 가로 영상과 세로 영상에서 줄기의 자리가 조금 다르다.
+// 번짐이 시작되는 자리(나무 줄기). 가로 영상과 세로 영상에서 줄기의 자리가 조금 다르다. 영상 안에서의 자리다.
 const HEARTS = { '': [.6, .6], '-p': [.58, .72] };
+// 영상의 가로세로 비와, 무대를 채우며 잘릴 때 붙잡는 자리(walk.css의 object-position과 같은 값)
+const FITS = { '': [16 / 9, .62, .5], '-p': [506 / 900, .5, .8] };
+// 세로로 찍은 나무를 쓰는 화면: 키가 큰 화면, 그리고 글이 위로 올라가는 좁은 세로 화면
+const TALL = '(max-aspect-ratio: 4/5), (max-width: 850px) and (orientation: portrait)';
 
 export function initTree(cross) {
   const sec = $('tree'), stage = $('grove'), box = $('rings'), time = $('time'), leaves = $('leaves');
   const walks = document.documentElement.classList.contains('walks');
-  const tall = matchMedia('(orientation: portrait)');
-  // 세로 화면에는 세로로 찍은 영상, 작은 가로 화면에는 가벼운 영상을 쓴다.
+  const tall = matchMedia(TALL);
+  const saver = !!(navigator.connection && navigator.connection.saveData);
+  // 키 큰 화면에는 세로로 찍은 영상, 낮고 좁은 화면(눕힌 휴대폰)이나 데이터 절약 중에는 가벼운 영상을 쓴다.
   const shape = () => tall.matches ? '-p' : '';
-  const weight = () => tall.matches ? '-p' : lite() ? '-s' : '';
+  const weight = () => tall.matches ? '-p' : saver || (small.matches && innerHeight <= 540) ? '-s' : '';
+  // 영상은 무대를 꽉 채우며 잘려 보인다. 그 잘림까지 셈해서 줄기가 화면의 어디에 섰는지 구한다.
+  const heart = () => {
+    const p = shape(), [hx, hy] = HEARTS[p], [ratio, px, py] = FITS[p];
+    const k = stage.clientWidth / stage.clientHeight / ratio;
+    return k > 1 ? [hx, (hy - py * (1 - 1 / k)) * k] : [(hx - px * (1 - k)) / k, hy];
+  };
   const clips = chapters.map(ch => {
     const v = document.createElement('video');
     v.muted = v.loop = v.playsInline = true;
@@ -61,10 +72,10 @@ export function initTree(cross) {
     st.visibility = r ? 'visible' : 'hidden';
     if (!walks) { st.opacity = r; return; }
     if (r === 0 || r === 1) { st.maskImage = st.webkitMaskImage = ''; return; }
-    const heart = HEARTS[shape()], w = stage.clientWidth, h = stage.clientHeight, x = heart[0] * w, y = heart[1] * h;
+    const [fx, fy] = heart(), w = stage.clientWidth, h = stage.clientHeight, x = fx * w, y = fy * h;
     const far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
     const edge = r * (far * 1.5 + 60), core = edge * .58 - 40;
-    st.maskImage = st.webkitMaskImage = 'radial-gradient(circle at ' + heart[0] * 100 + '% ' + heart[1] * 100 + '%,#000 ' + core.toFixed(1) + 'px,transparent ' + edge.toFixed(1) + 'px)';
+    st.maskImage = st.webkitMaskImage = 'radial-gradient(circle at ' + (fx * 100).toFixed(1) + '% ' + (fy * 100).toFixed(1) + '%,#000 ' + core.toFixed(1) + 'px,transparent ' + edge.toFixed(1) + 'px)';
   }
   function paint() {
     const u = s * (N - 1), base = Math.min(N - 1, Math.floor(u + 1e-6));

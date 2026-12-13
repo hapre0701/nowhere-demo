@@ -95,7 +95,8 @@ footer #credits,footer .toTop{display:inline-flex;align-items:center;min-height:
 /* 다섯 세계의 나무를 같은 자리에 겹쳐 둔다. 위 겹은 줄기에서부터 번지며 드러난다. */
 .treeposter,#rings,#rings video{position:absolute;inset:0;width:100%;height:100%}
 .treeposter,#rings video{object-fit:cover;object-position:62% 50%}
-@media (orientation:portrait){.treeposter,#rings video{object-position:50% 50%}}
+/* 키 큰 화면에는 세로로 찍은 나무. 잘릴 때는 하늘부터 잘려서 줄기와 뿌리가 남는다. (js/tree.js의 TALL, FITS와 같은 값) */
+@media (max-aspect-ratio:4/5),(max-width:850px) and (orientation:portrait){.treeposter,#rings video{object-position:50% 80%}}
 #rings video{visibility:hidden;pointer-events:none}
 .tree .stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#041c22c7,#061a2073 26%,transparent 58%),linear-gradient(0deg,#061c23f0,transparent 36%),linear-gradient(180deg,#03171b8c,transparent 16%)}
 .hush{position:absolute;inset:0;z-index:2;background:#020b0d;opacity:0;transition:opacity .45s ease;pointer-events:none}
