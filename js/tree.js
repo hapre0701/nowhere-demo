@@ -1,61 +1,82 @@
-// '큰 나무' 장면. 걸음(스크롤)에 따라 나무가 먹빛 → 별빛 → 빗빛 → 서릿빛으로 물든다.
+// '큰 나무' 장면. 다섯 세계의 큰 나무를 게임 안에서 같은 자리, 같은 렌즈로 찍어 겹쳐 두었다.
+// 걸음(스크롤)을 옮기면 다음 세계가 나무 줄기에서부터 번져 나오고, 서 있는 동안에도 나무는 바람에 흔들린다.
 // 잎 하나를 고르면 게임의 세 박자대로 건너간다: 어두워지고, 나무가 빛나고, 세계가 바뀐다.
-import { $, clamp, two, reduced, lite, progress, ticker, emit } from './kit.js';
+import { $, clamp, smooth, reduced, small, lite, progress, ticker, emit } from './kit.js';
 import { chapters } from './data.js';
 import { sound } from './sound.js';
 
-// 프레임 0~29: 여운골 → 별바람 언덕(게임 촬영), 30~55: 우산 골목 → 서리꽃 호수(트레일러 장면)
-const N = 56, A = 30, CUT = [.5, .57];
-// 진행률별 나무의 빛: 세계 번호와 이름
-const TINTS = [[0, .27], [1, .535], [3, .8], [4, 1.01]];
+const N = chapters.length;
+// 한 세계에서 다음 세계까지의 걸음 중, 앞뒤로 머무는 몫. 가운데에서만 번진다.
+const HOLD = .27;
+// 번짐이 시작되는 자리(나무 줄기). 가로 영상과 세로 영상에서 줄기의 자리가 조금 다르다.
+const HEARTS = { '': [.6, .6], '-p': [.58, .72] };
 
 export function initTree(cross) {
-  const sec = $('tree'), stage = $('grove'), cv = $('rings'), c = cv.getContext('2d'), time = $('time'), leaves = $('leaves');
+  const sec = $('tree'), stage = $('grove'), box = $('rings'), time = $('time'), leaves = $('leaves');
   const walks = document.documentElement.classList.contains('walks');
-  const dir = lite() ? 's' : 'l';
-  if (dir === 's') { cv.width = 640; cv.height = 360; }
-  const imgs = new Array(N);
-  let started = false, drawn = -1, s = 0, tint = -1, busy = false, near = false, held = null;
+  const tall = matchMedia('(orientation: portrait)');
+  // 세로 화면에는 세로로 찍은 영상, 작은 가로 화면에는 가벼운 영상을 쓴다.
+  const shape = () => tall.matches ? '-p' : '';
+  const weight = () => tall.matches ? '-p' : lite() ? '-s' : '';
+  const clips = chapters.map(ch => {
+    const v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true;
+    v.preload = 'none';
+    v.disablePictureInPicture = true;
+    v.tabIndex = -1;
+    for (const name of ['muted', 'playsinline', 'aria-hidden']) v.setAttribute(name, name === 'aria-hidden' ? 'true' : '');
+    box.append(v);
+    return { v, id: ch.id, src: '', r: -1, want: false, retry: 0 };
+  });
+  let s = 0, tint = -1, busy = false, near = false, seen = false, dressed = false, held = null;
 
-  function load(i) {
-    if (!imgs[i]) {
-      const im = new Image();
-      im.decoding = 'async';
-      im.src = 'media/tree/' + dir + '/' + two(i) + '.webp';
-      im.onload = () => { im.ok = true; drawn = -1; if (!loop.on) draw(); };
-      imgs[i] = im;
-    }
-    return imgs[i];
+  // 화면 가까이 오면 그림(첫 장)을 걸고, 필요한 세계의 영상만 받아 온다.
+  function dress() {
+    dressed = true;
+    for (const c of clips) c.v.poster = 'media/tree/' + c.id + shape() + '.webp';
   }
-  function loadAll() {
-    if (started) return;
-    started = true;
-    let i = 0;
-    const next = () => {
-      if (i >= N) return;
-      const im = load(i++);
-      if (im.ok) next();
-      else { im.addEventListener('load', next, { once: true }); im.addEventListener('error', next, { once: true }); }
-    };
-    for (let k = 0; k < 4; k++) next();
+  function ensure(i) {
+    const c = clips[i];
+    if (!c || !walks || !dressed) return;
+    const src = 'media/tree/' + c.id + weight() + '.mp4';
+    if (c.src === src) return;
+    c.src = src;
+    c.v.preload = 'auto';
+    c.v.src = src;
   }
-  const best = i => { for (let k = i; k >= 0; k--) if (imgs[k] && imgs[k].ok) return imgs[k]; return null; };
-  function draw() {
-    const pos = held != null ? held : s < CUT[0] ? s / CUT[0] * (A - 1) : s < CUT[1] ? A - 1 + (s - CUT[0]) / (CUT[1] - CUT[0]) : A + (s - CUT[1]) / (1 - CUT[1]) * (N - 1 - A);
-    const blend = held == null && pos > A - 1 && pos < A ? pos - (A - 1) : 0;
-    const key = blend ? Math.round(pos * 24) : Math.round(pos) * 24;
-    if (key === drawn) return;
-    const frame = best(blend ? A - 1 : Math.round(pos));
-    if (!frame) return;
-    drawn = key;
-    c.globalAlpha = 1;
-    c.drawImage(frame, 0, 0, cv.width, cv.height);
-    const over = blend && imgs[A] && imgs[A].ok ? imgs[A] : null;
-    if (over) { c.globalAlpha = blend; c.drawImage(over, 0, 0, cv.width, cv.height); c.globalAlpha = 1; }
-    cv.classList.add('on');
+  function run(c, on) {
+    on = on && !!c.src;
+    if (c.want === on || (on && performance.now() < c.retry)) return;
+    c.want = on;
+    // 자동 재생이 막히면 첫 장이 그대로 보이고, 잠시 뒤나 첫 손길에 다시 틀어 본다.
+    if (on) c.v.play().catch(() => { c.want = false; c.retry = performance.now() + 2000; });
+    else c.v.pause();
   }
-  function setTint() {
-    const next = TINTS.find(t => s < t[1])[0];
+  // 한 겹을 r(0~1)만큼 드러낸다. 0은 숨김, 1은 전부, 그 사이는 줄기에서부터 번진 원.
+  function show(c, r) {
+    r = r < .002 ? 0 : r > .998 ? 1 : Math.round(r * 500) / 500;
+    if (c.r === r) return;
+    c.r = r;
+    const st = c.v.style;
+    st.visibility = r ? 'visible' : 'hidden';
+    if (!walks) { st.opacity = r; return; }
+    if (r === 0 || r === 1) { st.maskImage = st.webkitMaskImage = ''; return; }
+    const heart = HEARTS[shape()], w = stage.clientWidth, h = stage.clientHeight, x = heart[0] * w, y = heart[1] * h;
+    const far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+    const edge = r * (far * 1.5 + 60), core = edge * .58 - 40;
+    st.maskImage = st.webkitMaskImage = 'radial-gradient(circle at ' + heart[0] * 100 + '% ' + heart[1] * 100 + '%,#000 ' + core.toFixed(1) + 'px,transparent ' + edge.toFixed(1) + 'px)';
+  }
+  function paint() {
+    const u = s * (N - 1), base = Math.min(N - 1, Math.floor(u + 1e-6));
+    const rise = base < N - 1 ? smooth(HOLD, 1 - HOLD, u - base) : 0;
+    const playing = seen && walks && !document.hidden;
+    clips.forEach((c, i) => {
+      const r = held != null ? +(i === held) : i === base ? 1 : i === base + 1 ? rise : 0;
+      show(c, r);
+      run(c, playing && r > 0);
+    });
+    if (near && held == null) { ensure(base); ensure(base + 1); }
+    const next = rise > .5 ? base + 1 : base;
     time.value = Math.round(s * 1000);
     time.style.setProperty('--at', s * 100 + '%');
     if (next === tint) return;
@@ -66,7 +87,7 @@ export function initTree(cross) {
   }
   // 무대가 화면에 붙어 있는 동안의 진행률에서 앞뒤 여백을 뺀 값
   const read = () => { s = clamp((progress(sec) - .04) / .82); };
-  const loop = ticker(() => { if (busy) return; read(); setTint(); draw(); });
+  const loop = ticker(() => { if (!busy) read(); paint(); });
 
   if (walks) {
     // 손잡이를 움직이면 그 자리로 걸어간다.
@@ -75,16 +96,31 @@ export function initTree(cross) {
       scrollTo({ top: sec.offsetTop + span * (.04 + time.value / 1000 * .82), behavior: 'instant' });
     });
   } else {
-    // 움직임을 줄인 환경: 스크롤과 묶지 않고 손잡이로만 물들인다.
-    time.addEventListener('input', () => { loadAll(); s = time.value / 1000; setTint(); draw(); });
-    setTint();
+    // 움직임을 줄인 환경: 스크롤과 묶지 않고, 멈춘 그림을 손잡이로만 물들인다.
+    time.addEventListener('input', () => { if (!dressed) dress(); s = time.value / 1000; paint(); });
   }
+  paint();
   new IntersectionObserver(([e]) => {
     near = e.isIntersecting;
-    if (near) loadAll();
+    if (near && !dressed) dress();
     loop.set(near && walks && !document.hidden);
+    if (near) paint();
   }, { rootMargin: '120% 0px' }).observe(sec);
-  document.addEventListener('visibilitychange', () => loop.set(near && walks && !document.hidden));
+  // 무대가 실제로 보일 때만 영상을 돌린다.
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting && e.intersectionRatio > 0; paint(); }, { rootMargin: '-2px 0px' }).observe(stage);
+  document.addEventListener('visibilitychange', () => { loop.set(near && walks && !document.hidden); paint(); });
+  // 화면을 돌리거나 창을 줄이면 그 모양에 맞는 그림과 영상으로 바꾼다.
+  const refit = () => {
+    if (!dressed) return;
+    dress();
+    clips.forEach((c, i) => { c.r = -1; if (c.src) { c.want = false; ensure(i); } });
+    paint();
+  };
+  tall.addEventListener('change', refit);
+  small.addEventListener('change', refit);
+  addEventListener('resize', () => { for (const c of clips) c.r = -1; if (!loop.on) paint(); });
+  // 절전 모드처럼 자동 재생이 막힌 곳에서는 첫 손길에 다시 틀어 본다.
+  addEventListener('pointerdown', () => { if (seen) { for (const c of clips) c.retry = 0; paint(); } }, { passive: true });
 
   chapters.forEach((ch, i) => {
     const b = document.createElement('button');
@@ -96,14 +132,12 @@ export function initTree(cross) {
       const n = { ArrowLeft: i - 1, ArrowRight: i + 1 }[e.key];
       if (n == null) return;
       e.preventDefault();
-      leaves.children[(n + 5) % 5].focus();
+      leaves.children[(n + N) % N].focus();
     });
     leaves.append(b);
   });
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  // 세계별 나무가 가장 잘 보이는 프레임(유리정원의 나무는 촬영본이 없어 빛만 바뀐다).
-  const POSE = [0, 29, null, 30, 55];
   async function go(i) {
     if (busy) return;
     busy = true;
@@ -112,23 +146,28 @@ export function initTree(cross) {
     stage.style.setProperty('--glow', ch.leaf);
     stage.classList.add('crossing');                 // 하나, 어두워진다
     sound.play('hush');
+    ensure(i);
     await wait(460);
-    if (POSE[i] != null) { load(POSE[i]); held = POSE[i]; drawn = -1; draw(); }
+    held = i;                                        // 어두운 사이 그 세계의 나무가 선다
+    paint();
     stage.classList.add('glowing');                  // 둘, 나무가 빛난다
     sound.play('chime');
     await wait(860);
     await cross(i, () => {                           // 셋, 세계가 바뀐다
       stage.classList.remove('crossing', 'glowing');
-      held = null; drawn = -1;
+      held = null;
+      paint();
     });
     busy = false;
   }
 
   return {
     go,
+    // 다섯 세계의 나무 앞에 한 번씩 선다.
     stops() {
       const top = sec.offsetTop, span = sec.offsetHeight - innerHeight;
-      return walks ? [top, top + span * (.04 + .82 * .4), top + span * (.04 + .82 * .585), top + span] : [top];
+      if (!walks) return [top];
+      return chapters.map((_, i) => i === 0 ? top : i === N - 1 ? top + span : top + span * (.04 + .82 * i / (N - 1)));
     }
   };
 }
