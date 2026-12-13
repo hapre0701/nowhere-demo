@@ -7,9 +7,21 @@
 <title>NOWHERE  |  다섯 그림을 걷는 여울</title>
 <meta name="description" content="먹 한 방울에서 시작한 여울이 큰 나무를 건너 다섯 그림 속으로 떠납니다. NOWHERE의 작은 모험을 만나고 Windows 데모를 받아 보세요.">
 <link rel="icon" href="seal.svg">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{
+if(!sessionStorage.getItem('nowhere.entered')&&location.hash.length<2&&'noModule' in HTMLScriptElement.prototype){
+d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classList.remove('gated')},6000)}
+}catch(e){}})();
+</script>
 <link rel="stylesheet" href="type/serif.css">
 <link rel="stylesheet" href="style.css">
-<script defer src="walk.js"></script>
+<link rel="stylesheet" href="walk.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/sound.js">
+<link rel="modulepreload" href="js/gate.js">
+<link rel="modulepreload" href="js/water.js">
+<script type="module" src="js/main.js"></script>
 <link rel="canonical" href="https://hapre0701.github.io/nowhere-demo/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="website">
@@ -29,8 +41,21 @@
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
 <symbol id="arrow" viewBox="0 0 42 24"><path d="M1 12h38Q30 10 28 3m11 9q-9 2-11 9" stroke="currentColor" fill="none" stroke-width="1.45"/></symbol>
 <symbol id="turn" viewBox="0 0 32 20"><path d="M3 7q12-8 25 0c6 5-9 10-23 5l3-3m-3 3 1 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
 </svg>
 <a href="#story" class="skip">이야기로 건너뛰기</a>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateLine">
+<canvas id="blot" aria-hidden="true"></canvas>
+<a class="gateDemo" href="#demo" id="gateDemo">데모 바로 받기 <svg><use href="#down"/></svg></a>
+<div class="gateText">
+<svg class="gateLeaf" aria-hidden="true"><use href="#leaf"/></svg>
+<p class="gateLine" id="gateLine">아무도 걷지 않은 곳은<br>아직 종이다.</p>
+<button id="enter" class="gateDrop"><i aria-hidden="true"></i><span id="enterLabel">종이를 눌러 먹 한 방울 떨어뜨리기</span></button>
+<p class="gateNote"><span id="gateSound">다섯 세계의 음악과 함께 열립니다.</span> <button id="enterOther">소리 없이 들어가기</button></p>
+</div>
+</div>
+
 <header id="header">
 <a class="brand" href="#top" aria-label="NOWHERE 처음으로"><img src="seal.svg" alt="">NOWHERE</a>
 <nav id="nav" aria-label="주요 메뉴">
@@ -43,7 +68,8 @@
 </header>
 <main>
 <section class="cover" id="top" aria-label="다섯 그림을 걷는 여울">
-<picture><source media="(max-aspect-ratio: 9/10)" srcset="media/dawn-mobile.webp"><img fetchpriority="high" class="back" src="media/dawn.webp" alt="붉은 목도리를 두른 작은 여울이 뗏목 위에서 금빛 은행나무를 바라본다."></picture>
+<picture><source media="(max-aspect-ratio: 9/10)" srcset="media/dawn-mobile.webp"><img fetchpriority="high" class="back" id="dawn" src="media/dawn.webp" alt="붉은 목도리를 두른 작은 여울이 뗏목 위에서 금빛 은행나무를 바라본다."></picture>
+<canvas id="water" aria-hidden="true"></canvas>
 <canvas id="breeze" aria-hidden="true"></canvas>
 <div class="hero">
 <div class="emblem"><span></span><svg><use href="#leaf"/></svg><span></span></div>
@@ -54,39 +80,61 @@
 <button class="see" data-film><span class="circle"><svg><use href="#play"/></svg></span>트레일러 보기</button>
 </div>
 </div>
-<a class="scroll" href="#story"><i></i>SCROLL</a>
+<a class="scroll" href="#story"><i></i><span>아래로 걸어 보세요</span><kbd aria-hidden="true">↓</kbd></a>
+<p class="waterHint" id="waterHint" aria-hidden="true">물 위를 스쳐 보세요</p>
 </section>
 
-<section class="story chapter" id="story">
-<div class="storytext">
-<p class="eyebrow"><b>序</b> PROLOGUE</p>
-<h2>아무도 걷지 않은 곳은<br>아직 종이다.</h2>
-<p>여울은 아직 마르지 않은 먹 한 방울입니다.<br>한 걸음을 떼면 점이 찍히고, 두 걸음을 떼면<br class="desk"> 그 사이에 가느다란 선이 생깁니다.</p>
-<p>그림 한가운데 선 큰 나무는 먼저 지나간 이들의 발소리를 나이테마다 간직합니다. 어느 날, 여울이 건너온 길도 누군가에겐 한 폭의 풍경이 되겠지요.</p>
+<section class="story chapter" id="story" aria-labelledby="storytitle">
+<div class="stage" id="walk">
+<svg id="road" aria-hidden="true" focusable="false">
+<defs>
+<filter id="rough" x="-2%" y="-30%" width="104%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".03 .4" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6c6e" stop-opacity=".5"/><stop offset=".5" stop-color="#5d8587" stop-opacity=".2"/><stop offset=".92" stop-color="#7fa3a2" stop-opacity="0"/></linearGradient>
+<linearGradient id="mist2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4c4f" stop-opacity=".62"/><stop offset=".55" stop-color="#3f7072" stop-opacity=".18"/><stop offset=".92" stop-color="#6d9897" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="hills"></g><path id="bleed"/><path id="line"/><g id="steps"></g>
+</svg>
+<button id="yeoul" class="sprite" aria-label="여울에게 인사하기"></button>
+<p class="walkHint" id="walkHint" aria-hidden="true"><kbd>↓</kbd> 걸음을 옮기면 여울이 선을 긋습니다</p>
+<div class="beats">
+<div class="beat title on"><p class="eyebrow"><b>序</b> PROLOGUE</p><h2 id="storytitle">아무도 걷지 않은 곳은<br>아직 종이다.</h2></div>
+<div class="beat"><p>여울은 아직 마르지 않은 먹 한 방울입니다.<br>한 걸음을 떼면 점이 찍히고, 두 걸음을 떼면<br class="desk"> 그 사이에 가느다란 선이 생깁니다.</p></div>
+<div class="beat"><p>그림 한가운데 선 큰 나무는 먼저 지나간 이들의 발소리를 나이테마다 간직합니다. 어느 날, 여울이 건너온 길도 누군가에겐 한 폭의 풍경이 되겠지요.</p></div>
 </div>
-<figure id="seasons">
-<div class="reel">
-<video id="treefilm" muted playsinline preload="metadata" poster="media/tree.webp" src="media/tree.mp4" aria-label="큰 나무가 금빛 수묵화에서 보랏빛 유채화로 물드는 장면"></video>
-<button class="replay" id="replay" aria-label="나무의 변화 재생"><svg><use href="#play"/></svg></button>
 </div>
-<figcaption><span>먹빛</span><input id="time" type="range" min="0" max="1000" value="0" aria-label="나무의 색 바꾸기"><span>별빛</span></figcaption>
-<p>손끝으로 시간을 움직여 나무를 물들여 보세요.</p>
-</figure>
+</section>
+
+<section class="tree chapter" id="tree" aria-labelledby="treetitle">
+<div class="stage" id="grove">
+<img class="treeposter" src="media/tree.webp" alt="" loading="lazy">
+<canvas id="rings" width="1024" height="576" role="img" aria-label="큰 나무가 먹빛 은행에서 별빛, 빗빛, 서릿빛으로 차례로 물드는 장면"></canvas>
+<div class="hush" aria-hidden="true"></div><div class="burst" aria-hidden="true"></div>
+<div class="treetext">
+<p class="eyebrow"><b>木</b> THE GREAT TREE</p>
+<h2 id="treetitle">큰 나무를 건너면<br>그림이 바뀝니다.</h2>
+<p id="treeline">걸음을 옮기면 나무가 물듭니다. 잎 하나를 고르면 그 그림 속으로 건너가요.</p>
+<div class="tint"><span>먹빛</span><input id="time" type="range" min="0" max="1000" value="0" aria-label="나무의 색 바꾸기"><span>서릿빛</span></div>
+</div>
+<div id="leaves" role="group" aria-label="잎을 골라 그 세계로 건너가기"></div>
+</div>
 </section>
 
 <section id="lands" class="lands chapter" aria-labelledby="landtitle">
 <div id="scenes">
-<video muted playsinline preload="none" poster="media/ink.webp" src="media/ink.mp4" aria-hidden="true"></video>
+<video muted playsinline preload="none" poster="media/ink.webp" aria-hidden="true"></video>
 <video muted playsinline preload="none" aria-hidden="true"></video>
+<canvas id="wash" aria-hidden="true"></canvas>
+<canvas id="field" aria-hidden="true"></canvas>
 </div>
 <div class="landtext">
 <p class="eyebrow"><span id="folio">01 / 05</span><i></i><span id="painting">INK WASH</span></p>
-<div aria-live="polite" aria-atomic="true" id="poem"><h2 id="landtitle">여운골</h2><p id="lore"></p></div>
+<div aria-live="polite" aria-atomic="true" id="poem"><h2 id="landtitle" tabindex="-1">여운골</h2><p id="lore"></p></div>
 <div class="landactions">
 <button id="stamp"><svg><use href="#leaf"/></svg><span>책갈피에 담기</span></button>
 <button id="album" aria-label="내 책갈피 열기">내 책갈피 <span id="count">0 / 5</span></button>
 </div>
 </div>
+<p class="toy" id="toy"><span id="lights" role="img" aria-label="밝힌 빛 0 / 3"><i></i><i></i><i></i></span><span id="toyhint"></span></p>
 <button id="motion" aria-label="풍경 영상 일시정지">Ⅱ</button>
 <div class="routeline">
 <button class="prev" aria-label="이전 세계" data-skip="-1"><svg><use href="#arrow"/></svg></button>
@@ -109,13 +157,13 @@
 </div>
 </div>
 <figure id="viewer">
-<div id="orb" role="slider" aria-label="캐릭터 돌려보기" aria-valuemin="0" aria-valuemax="47" aria-valuenow="0" tabindex="0">
+<div id="orb" role="slider" aria-label="캐릭터 돌려보기. Enter 키로 인사할 수 있어요." aria-valuemin="0" aria-valuemax="47" aria-valuenow="0" tabindex="0">
 <div class="inkring"></div><div class="pool"></div>
 <img src="media/study/ink/00.webp" id="figure" draggable="false" loading="lazy" alt="삿갓을 쓴 여울">
 </div>
 <figcaption class="turnbar">
 <button id="left" aria-label="왼쪽으로 돌리기"><svg><use href="#arrow"/></svg></button>
-<span><svg><use href="#turn"/></svg> 끌어서 돌려보기</span>
+<span><svg><use href="#turn"/></svg> 끌어서 돌리고, 톡 건드려 인사하기</span>
 <button id="right" aria-label="오른쪽으로 돌리기"><svg><use href="#arrow"/></svg></button>
 </figcaption>
 </figure>
@@ -130,13 +178,26 @@
 <small>Windows 64비트　·　ZIP 약 167 MB　·　v0.5.2</small>
 <div class="more"><button id="instructions">실행 방법과 조작법</button><button data-film>트레일러 다시 보기</button></div>
 </div>
+<div class="keepsake" id="keepsake">
+<canvas id="card" width="1500" height="1000" role="img" aria-label="오늘 걸은 길을 그린 엽서"></canvas>
+<div class="keeptext">
+<p class="eyebrow">POSTCARD <i></i> 오늘 걸은 길</p>
+<h3 id="cardtitle">걸은 자리가 그림이 됩니다.</h3>
+<p id="cardline"></p>
+<button id="keep" class="lineBtn">엽서 간직하기 <svg><use href="#down"/></svg></button>
+</div>
+</div>
 </section>
 </main>
 <footer>
 <a class="brand" href="#top" aria-label="맨 위로"><img src="seal.svg" alt="">NOWHERE</a>
+<p class="maker"><span>제작</span><b>하르페</b><button class="discord" data-discord aria-label="디스코드 아이디 harpe__ 복사하기"><svg aria-hidden="true"><use href="#discord"/></svg><span>harpe__</span></button></p>
 <button id="credits">제작 기록</button>
 <a href="#top" class="toTop">처음으로 ↑</a>
 </footer>
+<div id="trail" aria-hidden="true"><i></i></div>
+<canvas id="veil" aria-hidden="true"></canvas>
+<p id="toast" role="status" aria-live="polite"></p>
 <dialog id="film" aria-label="NOWHERE 공식 트레일러">
 <button class="close" aria-label="닫기" data-close>×</button>
 <video controls playsinline id="trailer" preload="none" src="media/nowhere.mp4" poster="media/trailer.webp" aria-label="다섯 그림을 걷는 여울 공식 트레일러, 1분 44초"></video>
