@@ -303,7 +303,7 @@ function snowToy(env) {
       }
       cur.len += d; p.push([x, y]);
       const col = clamp(Math.floor(x / env.w * 48), 0, 47);
-      for (let k = -2; k <= 2; k++) if (cols[col + k] != null) cols[col + k] = Math.min(1, cols[col + k] + d / (150 + 90 * Math.abs(k)));
+      for (let k = -6; k <= 6; k++) if (cols[col + k] != null) cols[col + k] = Math.min(1, cols[col + k] + d / 150 * Math.exp(-k * k / 9));
       if (sparks.length < 60) sparks.push({ x, y, vx: rand(-40, 40), vy: rand(-70, -10), life: 0 });
       if (p.length % 18 === 0) env.sfx('ice');
     },
@@ -318,9 +318,10 @@ function snowToy(env) {
         if (e < .02) continue;
         const top = env.h * (.05 + .03 * Math.sin(i * .5 + t * .7)), tall = env.h * (.2 + .26 * e) * (1 + .12 * Math.sin(i * .9 - t * 1.1));
         const g = c.createLinearGradient(0, top, 0, top + tall);
-        g.addColorStop(0, 'rgba(110,255,205,0)'); g.addColorStop(.25, 'rgba(110,255,205,' + .5 * e + ')');
-        g.addColorStop(.6, 'rgba(120,150,255,' + .3 * e + ')'); g.addColorStop(1, 'rgba(160,110,255,0)');
-        c.fillStyle = g; c.fillRect(i * cw - 1, top, cw + 2, tall);
+        g.addColorStop(0, 'rgba(110,255,205,0)'); g.addColorStop(.25, 'rgba(110,255,205,' + .17 * e + ')');
+        g.addColorStop(.6, 'rgba(120,150,255,' + .1 * e + ')'); g.addColorStop(1, 'rgba(160,110,255,0)');
+        // 기둥 셋 너비로 겹쳐 칠해 경계가 보이지 않게 한다.
+        c.fillStyle = g; c.fillRect((i - 1) * cw, top, cw * 3, tall);
       }
       c.globalCompositeOperation = 'source-over';
       c.lineCap = c.lineJoin = 'round';

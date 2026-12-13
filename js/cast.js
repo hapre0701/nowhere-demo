@@ -140,7 +140,7 @@ export function initCast() {
     if (actor !== 1) return;
     // 단추의 방울이 두 번 울리면 편지가 왔다는 뜻.
     const now = performance.now();
-    rings = rings.filter(t => now - t < 1300);
+    rings = rings.filter(t => now - t < 1800);
     rings.push(now);
     if (rings.length === 2) {
       rings = [];

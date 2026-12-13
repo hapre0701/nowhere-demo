@@ -13,7 +13,7 @@ export function initGate(done) {
   let w = 0, h = 0, scale = 1, grain = null, leaving = false;
 
   // 다시 온 사람에게는 다른 인사를, 소리를 꺼 둔 사람에게는 조용한 입장을 먼저 권한다.
-  if (memo.get('seen', false)) $('gateLine').innerHTML = '다시 오셨네요.<br>걸어온 길은 아직 마르지 않았어요.';
+  if (memo.get('seen', false)) $('gateLine').innerHTML = '다시 오셨네요.<br>걸어온 길은 <span class="nb">아직 마르지 않았어요.</span>';
   if (quietFirst) {
     $('gateSound').textContent = '지난번처럼 소리 없이 열립니다.';
     $('enterOther').textContent = '음악과 함께 들어가기';
