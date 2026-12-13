@@ -31,6 +31,6 @@ SHA-256　`5db5880bc2ae9c9b85445e39598ae303356ac8ae4ee639b11a539f7808e36d4d`
 
 - `index.html` · `style.css` · `walk.css` — 뼈대와 모양
 - `js/main.js` — 시작점. `gate`(빈 종이) · `water`(물결) · `story`(걷기) · `tree`(큰 나무) · `lands`+`toys`(다섯 그림과 손놀이) · `cast`(길동무) · `card`(엽서) · `sound`(음악과 합성 효과음)
-- `media/tree/` 나무 프레임 56장 · `media/yeoul/` 여울 24방향 그림 · `media/*.mp3` 다섯 세계의 주제곡 · `media/*-s.mp4` 작은 화면용 영상
+- `media/tree/` 다섯 세계의 큰 나무(게임 안에서 같은 자리에서 찍은 8초 반복 영상. 가로 `*.mp4`, 작은 화면 `*-s.mp4`, 세로 `*-p.mp4`와 첫 장 `*.webp`) · `media/yeoul/` 여울 24방향 그림 · `media/*.mp3` 다섯 세계의 주제곡 · `media/*-s.mp4` 작은 화면용 영상
 
 움직임 줄이기를 켠 기기에서는 스크롤 무대와 전환 효과 없이 평범한 쪽으로 보입니다. 방문 기록(걸은 세계, 밝힌 빛, 책갈피, 소리 설정)은 이 브라우저의 localStorage에만 남습니다.
