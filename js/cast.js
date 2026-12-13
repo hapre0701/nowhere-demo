@@ -6,17 +6,48 @@ import { showPaper } from './ui.js';
 
 export function initCast() {
   const orb = $('orb'), figure = $('figure'), frames = 48;
-  let actor = 0, outfit = 0;
-  const names = choice($('castLinks'), friends.map(f => f[0]), i => { actor = i; portrait(); });
-  const looks = choice($('swatches'), chapters.map(c => c.coat), i => { outfit = i; portrait(); });
-  looks.forEach((el, i) => {
-    const c = chapters[i];
-    el.title = c.title + ' · ' + c.coat;
-    el.setAttribute('aria-label', el.title);
-    el.textContent = '';
-    el.style.setProperty('--fabric', c.colors[0]);
-    el.style.setProperty('--edge', c.colors[1]);
-  });
+  const rabbits = [
+    { id: 'camellia', name: '동백', color: '#c8393c', note: '빨간 목도리',
+      story: '눈 위에 남천 열매 두 알이 톡, 떨어졌습니다. 여울이 굴린 눈덩이에서 가장 먼저 귀를 쫑긋 세운 건 동백이에요.' },
+    { id: 'pine', name: '솔잎', color: '#18867c', note: '청록 목도리',
+      story: '한쪽 귀는 바람 소리를 듣고, 다른 귀는 눈밭에 바짝 기울입니다. 셋 중 가장 작은 솔잎의 발자국을 따라가 보세요.' },
+    { id: 'citron', name: '유자', color: '#df9021', note: '노란 목도리',
+      story: '휘파람을 불면 새싹이 먼저 보이고, 그 아래로 노란 목도리가 따라와요. 유자까지 모였으니 다 같이 폴짝 뛰어 볼까요?' }
+  ];
+  const cast = [...friends, ['눈토끼', 'rabbits', '', 4, 'frost']];
+  let actor = 0, outfit = 0, rabbit = 0;
+  const names = choice($('castLinks'), cast.map(f => f[0]), i => { actor = i; portrait(); });
+  const row = $('swatches');
+  let looks, rabbitRow;
+  // 같은 줄에서 선택을 바꿀 때는 단추와 키보드 초점을 유지한다.
+  function variants(isRabbit) {
+    if (rabbitRow !== isRabbit) {
+      rabbitRow = isRabbit;
+      row.replaceChildren();
+      row.classList.toggle('rabbits', isRabbit);
+      row.setAttribute('aria-label', isRabbit ? '눈토끼 고르기' : '여울의 차림');
+      const labels = isRabbit ? rabbits.map(r => r.name) : chapters.map(c => c.coat);
+      looks = choice(row, labels, i => {
+        if (isRabbit) rabbit = i;
+        else outfit = i;
+        portrait();
+      });
+      looks.forEach((el, i) => {
+        if (isRabbit) {
+          el.style.setProperty('--fabric', rabbits[i].color);
+          el.title = rabbits[i].name + ' · ' + rabbits[i].note;
+        } else {
+          const c = chapters[i];
+          el.title = c.title + ' · ' + c.coat;
+          el.setAttribute('aria-label', el.title);
+          el.textContent = '';
+          el.style.setProperty('--fabric', c.colors[0]);
+          el.style.setProperty('--edge', c.colors[1]);
+        }
+      });
+    }
+    mark(looks, isRabbit ? rabbit : outfit);
+  }
 
   // 방향마다 따로 찍은 그림 48장. 다음 그림이 올 때까지 마지막 그림을 그대로 둔다.
   let pose = 0, turn = 0, model = '', inRange = false, requested = '', drag = null, spin = 0;
@@ -25,7 +56,7 @@ export function initCast() {
     if (pool.has(i)) return pool.get(i);
     const img = new Image();
     img.decoding = 'async';
-    img.src = 'media/study/' + model + '/' + two(i) + '.webp';
+    img.src = 'media/study/' + model + '/' + two(i) + '.webp?v=054';
     pool.set(i, img);
     return img;
   }
@@ -57,20 +88,21 @@ export function initCast() {
     for (let i = 0; i < 4; i++) queue();
   }
   function portrait() {
-    const c = chapters[outfit], f = friends[actor];
-    const next = actor ? f[1] : c.id;
+    const c = chapters[outfit], f = cast[actor];
+    const kit = f[1] === 'rabbits' ? rabbits[rabbit] : null;
+    const next = kit ? kit.id : actor ? f[1] : c.id;
     if (model !== next) {
       model = next;
       pool = new Map();
     }
     mark(names, actor);
-    mark(looks, outfit);
+    if (!actor || kit) variants(!!kit);
     $('who').textContent = f[0];
-    $('about').textContent = f[2];
-    $('styles').hidden = !!actor;
-    $('outfit').textContent = c.title + '　·　' + c.coat;
-    figure.alt = actor ? f[0] : c.coat + ' 차림의 여울';
-    orb.style.setProperty('--glow', actor ? ['', '#d28a34', '#ef8060', '#61acb7'][actor] : c.colors[0]);
+    $('about').textContent = kit ? kit.story : f[2];
+    $('styles').hidden = !!actor && !kit;
+    $('outfit').textContent = kit ? '서리꽃 호수　·　' + kit.name + '의 ' + kit.note : c.title + '　·　' + c.coat;
+    figure.alt = kit ? kit.note + '를 두른 눈토끼 ' + kit.name : actor ? f[0] : c.coat + ' 차림의 여울';
+    orb.style.setProperty('--glow', kit ? kit.color : actor ? ['', '#d28a34', '#ef8060', '#61acb7'][actor] : c.colors[0]);
     spin = 0;
     turn = 0;
     rotate(0);
@@ -125,7 +157,7 @@ export function initCast() {
   // 톡 건드리면: 여울은 물방울, 단추는 방울, 반달은 물거품, 흰 순록은 서리 소리.
   let rings = [];
   function greet() {
-    const f = friends[actor];
+    const f = cast[actor];
     sound.play(f[4], .7);
     if (!reduced.matches) {
       figure.animate([
@@ -159,5 +191,5 @@ export function initCast() {
   }
 
   portrait();
-  return { get home() { return actor ? friends[actor][3] : outfit; } };
+  return { get home() { return actor ? cast[actor][3] : outfit; } };
 }

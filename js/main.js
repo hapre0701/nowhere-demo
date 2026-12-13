@@ -9,7 +9,7 @@ import { initWater } from './water.js';
 import { initStory } from './story.js';
 import { initTree } from './tree.js';
 import { initLands } from './lands.js';
-import { initCast } from './cast.js';
+import { initCast } from './cast.js?v=054';
 import { initCard } from './card.js';
 
 const root = document.documentElement;
@@ -167,14 +167,14 @@ document.addEventListener('keydown', e => {
 // ---------- 종이 창: 조작법, 제작 기록 ----------
 $('instructions').onclick = () => showPaper('첫걸음',
   '<p>Windows 64비트에서 ZIP을 모두 풀고 <b>NOWHERE.exe</b>를 실행하세요. NOWHERE.pck를 같은 폴더에 두면 별도의 엔진 설치 없이 시작할 수 있어요.</p>' +
-  '<dl><dt>W A S D</dt><dd>걷기　·　Shift로 달리기</dd><dt>마우스</dt><dd>주변 둘러보기</dd><dt>Space</dt><dd>점프, 한 번 더 누르면 이단 점프, 길게 누르면 활공</dd><dt>E　/　Q</dt><dd>상호작용　/　길 찾기</dd><dt>Esc</dt><dd>여정도와 여울의 옷장</dd><dt>F1　/　F8</dt><dd>조작법　/　화면 안내 숨기기</dd><dt>F11</dt><dd>전체 화면</dd></dl>' +
+  '<dl><dt>W A S D</dt><dd>걷기　·　Shift로 달리기</dd><dt>마우스</dt><dd>주변 둘러보기</dd><dt>Space</dt><dd>점프, 한 번 더 누르면 이단 점프, 길게 누르면 활공</dd><dt>E　/　Q</dt><dd>상호작용　/　길 찾기</dd><dt>M</dt><dd>큰 지도 열기와 닫기</dd><dt>Esc</dt><dd>여정 수첩과 여울의 옷장</dd><dt>F1　/　F8</dt><dd>조작법　/　화면 안내 숨기기</dd><dt>F11</dt><dd>전체 화면</dd></dl>' +
   '<p>큰 나무를 건너 처음 방문한 세계의 옷을 얻습니다. 다녀온 곳은 여정도에서 다시 찾을 수 있어요.</p><p>이 PC에 여정이 남아 있으면 이어서 시작할 수 있습니다. ‘처음부터’를 선택해 확인하면 기존 여정이 지워집니다.</p>' +
   '<p class="keys">이 홈페이지에서는　<kbd>↑</kbd><kbd>↓</kbd> 걷기　<kbd>←</kbd><kbd>→</kbd> 세계 바꾸기　<kbd>1</kbd>–<kbd>5</kbd> 그 세계로　<kbd>M</kbd> 소리</p>');
 const discord = '<button class="discord" data-discord aria-label="디스코드 아이디 harpe__ 복사하기"><svg aria-hidden="true"><use href="#discord"/></svg><span>harpe__</span></button>';
 $('credits').onclick = () => showPaper('제작 기록',
-  '<p>NOWHERE　·　다섯 그림을 걷는 여울<br>Windows 데모 0.5.2　/　Godot 4.7.2</p>' +
+  '<p>NOWHERE　·　다섯 그림을 걷는 여울<br>Windows 데모 0.5.4　/　Godot 4.7.2</p>' +
   '<dl class="makers"><dt>제작</dt><dd>하르페</dd><dt>디스코드</dt><dd>' + discord + '</dd></dl>' +
-  '<p>풍경 영상과 인물 도감은 게임에서 직접 촬영했습니다. 표지에는 여울의 첫 나루를 상상해 그린 일러스트를 사용했습니다. 캐릭터는 Tripo에서 입체화하고 각 인물에 맞게 뼈대와 움직임을 다시 다듬었습니다.</p>' +
+  '<p>풍경 영상과 인물 도감은 게임에서 직접 촬영했습니다. 표지에는 여울의 첫 나루를 상상해 그린 일러스트를 사용했습니다. 여울과 단추, 반달, 흰 순록은 Tripo에서 입체화한 뒤 뼈대와 움직임을 다듬었습니다. 눈토끼 세 마리는 게임 안에서 눈덩이와 잎사귀를 빚어 만들었습니다.</p>' +
   '<p>다섯 세계의 주제곡은 NOWHERE 제작자가 만든 곡입니다. 데모 폴더의 SOUND.md에 환경음과 효과음을 만든 이들을 기록했습니다. 이 홈페이지의 효과음은 녹음 파일 없이 브라우저에서 바로 합성합니다.</p>' +
   '<p>글꼴　<a href="type/OFL-Cormorant.txt">Cormorant</a>　·　<a href="type/OFL-NotoSerifKR.txt">Noto Serif KR</a></p>');
 // 디스코드 아이디는 누르면 복사된다(아이디만으로는 프로필 주소를 만들 수 없다).
