@@ -3,7 +3,7 @@
 // 잎 하나를 고르면 게임의 세 박자대로 건너간다: 어두워지고, 나무가 빛나고, 세계가 바뀐다.
 import { $, clamp, smooth, reduced, small, progress, ticker, emit } from './kit.js';
 import { chapters } from './data.js';
-import { sound } from './sound.js';
+import { sound } from './sound.js?v=0100';
 
 const N = chapters.length;
 // 한 세계에서 다음 세계까지의 걸음 중, 앞뒤로 머무는 몫. 가운데에서만 번진다.

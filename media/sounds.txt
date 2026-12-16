@@ -1,0 +1,67 @@
+NOWHERE　·　홈페이지에서 들리는 소리
+
+게임에 사용한 CC0 1.0 녹음에서 물소리, 종이, 동물 소리, 악기와 발소리를 골라 길이와 음량을 다듬었습니다.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+효과음과 환경음
+
+Versilian Studios　·　chimeD4, chimeE5, hand2, harpE3, sleigh
+https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e
+
+Kresiek The Furry　·　rain
+https://opengameart.org/content/amb-rain-loop-2
+
+BMacZero　·　bubble1, bubble2
+https://opengameart.org/content/bubble-sound-effects
+
+YostPeter　·　peeping
+https://freesound.org/people/YostPeter/sounds/468451/
+
+JoMungus　·　family
+https://freesound.org/people/JoMungus/sounds/717648/
+
+TRP　·　scrape
+https://freesound.org/people/TRP/sounds/570990/
+
+Kenney　·　footstep_carpet_002, footstep_carpet_004, footstep_grass_004, footstep_wood_003, impactWood_light_000
+https://kenney.nl/assets/impact-sounds
+
+Kenney　·　tick_004
+https://kenney.nl/assets/interface-sounds
+
+Bashar3A　·　breeze
+https://opengameart.org/content/mild-wind-background-noise
+
+Kenney　·　bookFlip3, cloth2, cloth4, clothBelt2, creak2
+https://kenney.nl/assets/rpg-audio
+
+Rehanjo　·　blade
+https://freesound.org/people/Rehanjo/sounds/593623/
+
+jcpmcdonald　·　reentry, swim
+https://opengameart.org/content/skippy-fish-water-sound-collection
+
+CeoxBlackj　·　drops
+https://opengameart.org/content/water-drops
+
+Peludo　·　splash2
+https://opengameart.org/content/water-splash-and-sand-footsteps
+
+transitking　·　wave2
+https://opengameart.org/content/water-waves
+
+SketchMan3　·　wind
+https://opengameart.org/content/wind-whoosh-loop
+
+오르골
+
+rbnuser　·　00_d5.flac
+https://freesound.org/people/rbnuser/sounds/347414/
+
+rbnuser　·　05_d6.flac
+https://freesound.org/people/rbnuser/sounds/347417/
+
+rbnuser　·　02_a5.flac
+https://freesound.org/people/rbnuser/sounds/347412/
+
+각 세계의 주제곡은 하르페가 Suno를 활용하여 만들었습니다. 위의 CC0 효과음과 별도로 관리합니다.

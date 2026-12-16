@@ -1,7 +1,7 @@
 // 표지 '새벽 나루'. 그림 속 물에 진짜 물결이 인다: 포인터가 스치면 파문이 퍼지고, 은행잎이 떨어진 자리에도 인다.
 // 물결 계산은 작은 격자에서 CPU로 하고(확장 기능이 필요 없다), WebGL은 그 결과로 그림을 굴절시켜 그리기만 한다.
 import { $, clamp, lerp, rand, reduced, lite, ticker } from './kit.js';
-import { sound } from './sound.js';
+import { sound } from './sound.js?v=0100';
 
 // 그림(가로·세로)마다 물이 시작되는 높이와, 물결이 닿지 않아야 할 뗏목·여울·등불·풀의 자리. 단위는 그림의 0~1.
 const MASK = {

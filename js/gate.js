@@ -1,6 +1,7 @@
 // 첫 장면 '빈 종이'. 종이를 누르면 먹 한 방울이 떨어지고, 번진 자리로 표지 그림이 드러난다.
 import { $, clamp, easeOut, rand, reduced, memo } from './kit.js';
-import { sound } from './sound.js';
+import { sound } from './sound.js?v=0100';
+import { openFilm } from './ui.js?v=0100';
 
 const TAU = Math.PI * 2, INK = '13,42,45';
 
@@ -108,13 +109,20 @@ export function initGate(done) {
 
   // 종이 어디를 눌러도 들어간다. 소리는 누르거나 키를 눌렀을 때만 켤 수 있다.
   gate.addEventListener('click', e => {
-    if (e.target.closest('#gateDemo')) return;
+    if (e.target.closest('#gateDemo, #gateFilm')) return;
     const other = !!e.target.closest('#enterOther');
     const withSound = quietFirst ? other : !other;
     const keyboard = e.detail === 0;
     enter(withSound, keyboard ? 0 : e.clientX, keyboard ? 0 : e.clientY);
   });
   $('gateDemo').addEventListener('click', () => enter(null, 0, 0, true));
+  $('gateFilm').addEventListener('click', () => {
+    if (leaving) return;
+    leaving = true;
+    close(false);
+    document.querySelector('#top [data-film]').focus({ preventScroll: true });
+    openFilm(true);
+  });
   gate.addEventListener('wheel', e => { if (e.deltaY > 4) enter(null); }, { passive: true });
   let startY = null;
   gate.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });

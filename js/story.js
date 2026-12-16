@@ -1,6 +1,6 @@
 // '걷기' 장면. 스크롤(또는 방향키)만큼 작은 여울이 빈 종이 위를 걷고, 걸은 자리에 점과 선이 남아 풍경이 된다.
 import { $, clamp, lerp, mod, rand, reduced, progress, ticker } from './kit.js';
-import { sound } from './sound.js';
+import { sound } from './sound.js?v=0100';
 
 const NS = 'http://www.w3.org/2000/svg';
 // 길의 모양(무대의 0~1 좌표). 가로 화면은 능선을 넘어 아래로, 세로 화면은 굽이굽이 내려간다.

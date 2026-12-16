@@ -1,17 +1,17 @@
 // '다섯 그림' 장면: 세계 고르기, 풍경 영상, 재료별 전환, 손놀이, 책갈피.
 import { $, two, mod, clamp, reduced, coarse, lite, memo, emit, listen, toast, ticker, choice, mark } from './kit.js';
 import { chapters } from './data.js';
-import { sound } from './sound.js';
+import { sound } from './sound.js?v=0100';
 import { makeVeil } from './ink.js';
 import { toys } from './toys.js';
-import { showPaper, paper, busy } from './ui.js';
+import { showPaper, paper, busy } from './ui.js?v=0100';
 
 const veilSound = { ink: 'ink', oil: 'brush', reef: 'bubbles', rain: 'rain', snow: 'frost' };
 
 export function initLands() {
   const lands = $('lands'), scenes = $('scenes'), reels = [...scenes.querySelectorAll('video')];
   const wash = makeVeil($('wash'), .5), play = $('field'), pc = play.getContext('2d');
-  const playIcon = '<svg><use href="#play"/></svg>';
+  const playIcon = '<svg><use href="#playGlyph"/></svg>';
   let world = 0, reel = 0, landHere = false, runLand = !reduced.matches;
   const clip = id => 'media/' + id + (lite() ? '-s' : '') + '.mp4';
 

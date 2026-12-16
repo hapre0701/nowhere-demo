@@ -2,7 +2,7 @@
 // 그림은 전부 canvas에 직접 그린다(외부 그림 없음). 내려받으면 1500×1000 PNG.
 import { $, memo, listen, toast } from './kit.js';
 import { chapters } from './data.js';
-import { sound } from './sound.js';
+import { sound } from './sound.js?v=0100';
 
 const W = 1500, H = 1000, X0 = 120, SEG = 252, BASE = 668, TW = SEG + 60, TH = 400, G = 340;
 const INK = '#143335', TAU = Math.PI * 2;

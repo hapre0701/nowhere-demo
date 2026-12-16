@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3ead4">
-<title>NOWHERE  |  다섯 그림을 걷는 여울</title>
-<meta name="description" content="먹 한 방울에서 시작한 여울이 큰 나무를 건너 다섯 그림 속으로 떠납니다. NOWHERE의 작은 모험을 만나고 Windows 데모를 받아 보세요.">
+<title>NOWHERE  |  여울이 걸어온 길</title>
+<meta name="description" content="먹 한 방울에서 시작한 여울의 모험. 처음 다섯 세계의 지도를 펼쳐 보고, 그 너머의 길은 무료 Windows 데모에서 직접 걸어 보세요.">
 <link rel="icon" href="seal.svg">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');try{
@@ -15,19 +15,21 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 </script>
 <link rel="stylesheet" href="type/serif.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="walk.css?v=054">
-<link rel="modulepreload" href="js/main.js?v=054">
+<link rel="stylesheet" href="walk.css?v=0100">
+<link rel="stylesheet" href="notebook.css?v=0100">
+<link rel="stylesheet" href="paper.css?v=0100">
+<link rel="modulepreload" href="js/main.js?v=0100">
 <link rel="modulepreload" href="js/kit.js">
-<link rel="modulepreload" href="js/sound.js">
-<link rel="modulepreload" href="js/gate.js">
-<link rel="modulepreload" href="js/water.js">
-<script type="module" src="js/main.js?v=054"></script>
+<link rel="modulepreload" href="js/sound.js?v=0100">
+<link rel="modulepreload" href="js/gate.js?v=0100">
+<link rel="modulepreload" href="js/water.js?v=0100">
+<script type="module" src="js/main.js?v=0100"></script>
 <link rel="canonical" href="https://hapre0701.github.io/nowhere-demo/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hapre0701.github.io/nowhere-demo/">
-<meta property="og:title" content="NOWHERE · 다섯 그림을 걷는 여울">
-<meta property="og:description" content="뗏목에 등불을 모아 큰 나무 너머로 떠나요. 다섯 세계의 이야기와 트레일러, Windows 데모를 만나 보세요.">
+<meta property="og:title" content="NOWHERE · 여울이 걸어온 길">
+<meta property="og:description" content="뗏목에 등불을 모아 큰 나무 너머로 떠나요. 첫 다섯 세계의 지도와 트레일러를 보고, 그 너머의 길은 데모에서 직접 걸어 보세요.">
 <meta property="og:image" content="https://hapre0701.github.io/nowhere-demo/media/postcard.png">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
@@ -38,7 +40,7 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="leaf" viewBox="0 0 64 64"><path d="M32 43Q18 29 3 28Q5 19 14 13l1 4 2-6 8-3 3 1 3 16 5-18 8 3 1 5 2-3q11 7 14 15Q43 32 32 43" fill="currentColor"/><path d="M32 42q8 11 0 17" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round"/></symbol>
 <symbol id="down" viewBox="0 0 28 28"><path d="M14 3v17m-7-7 7 7 7-7M4 23v2h20v-2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
+<symbol id="playGlyph" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
 <symbol id="arrow" viewBox="0 0 42 24"><path d="M1 12h38Q30 10 28 3m11 9q-9 2-11 9" stroke="currentColor" fill="none" stroke-width="1.45"/></symbol>
 <symbol id="turn" viewBox="0 0 32 20"><path d="M3 7q12-8 25 0c6 5-9 10-23 5l3-3m-3 3 1 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
@@ -47,7 +49,12 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateLine">
 <canvas id="blot" aria-hidden="true"></canvas>
-<a class="gateDemo" href="#demo" id="gateDemo">데모 바로 받기 <svg><use href="#down"/></svg></a>
+<div class="shore" aria-hidden="true"><i></i><i></i></div>
+<div class="gateTop">
+  <span class="brand" lang="en"><img src="seal.svg" alt="">NOWHERE</span>
+  <div><button id="gateFilm"><svg aria-hidden="true"><use href="#playGlyph"/></svg>트레일러</button>
+  <a href="#demo" id="gateDemo">데모 받기<svg aria-hidden="true"><use href="#down"/></svg></a></div>
+</div>
 <div class="gateText">
 <svg class="gateLeaf" aria-hidden="true"><use href="#leaf"/></svg>
 <p class="gateLine" id="gateLine">아무도 걷지 않은 곳은<br>아직 종이다.</p>
@@ -59,25 +66,37 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 <header id="header">
 <a class="brand" href="#top" aria-label="NOWHERE 처음으로"><img src="seal.svg" alt="">NOWHERE</a>
 <nav id="nav" aria-label="주요 메뉴">
-<a href="#story">이야기</a><a href="#lands">다섯 세계</a><a href="#friends">등장인물</a><a href="#demo">데모</a>
+<a href="#story">이야기</a><a href="#lands">다섯 세계</a><a href="#paths">여정 수첩</a><a href="#friends">등장인물</a><a href="#demo">데모</a>
 </nav>
 <div class="tools">
-<button id="music" class="sound" aria-label="배경음악 켜기" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="musicName">소리 켜기</span></button>
+<div class="mixer" id="mixer">
+  <button id="music" class="sound" aria-label="소리 켜기" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="musicName">소리 켜기</span></button>
+  <button id="controls" aria-label="음량 조절" title="음량 조절" aria-expanded="false" aria-controls="levels"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="m3 6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <div id="levels" role="group" aria-label="홈페이지 소리" hidden>
+    <div class="playing">
+      <div class="disc" aria-hidden="true"></div>
+      <div><p id="soundState">이곳의 주제곡</p><p id="soundTitle">여운골</p></div>
+      <button aria-pressed="false" id="toggleSound">켜기</button>
+    </div>
+    <label for="musicLevel">음악<input type="range" id="musicLevel" min="0" max="100" step="1" value="46"><span id="musicPercent" aria-hidden="true">46%</span></label>
+    <label for="fxLevel">효과음<input type="range" id="fxLevel" min="0" max="100" step="1" value="58"><span id="fxPercent" aria-hidden="true">58%</span></label>
+  </div>
+</div>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </div>
 </header>
 <main>
-<section class="cover" id="top" aria-label="다섯 그림을 걷는 여울">
+<section class="cover" id="top" aria-label="여울이 걸어온 길">
 <picture><source media="(max-aspect-ratio: 9/10)" srcset="media/dawn-mobile.webp"><img fetchpriority="high" class="back" id="dawn" src="media/dawn.webp" alt="붉은 목도리를 두른 작은 여울이 뗏목 위에서 금빛 은행나무를 바라본다."></picture>
 <canvas id="water" aria-hidden="true"></canvas>
 <canvas id="breeze" aria-hidden="true"></canvas>
 <div class="hero">
 <div class="emblem"><span></span><svg><use href="#leaf"/></svg><span></span></div>
 <h1>NOWHERE</h1>
-<p class="subtitle">다섯 그림을 걷는 여울</p>
+<p class="subtitle">여울이 걸어온 길</p>
 <div class="actions">
 <a href="#demo" class="paintBtn">데모 다운로드 <svg><use href="#down"/></svg></a>
-<button class="see" data-film><span class="circle"><svg><use href="#play"/></svg></span>트레일러 보기</button>
+<button class="see" data-film><span class="circle"><svg><use href="#playGlyph"/></svg></span>트레일러 보기</button>
 </div>
 </div>
 <a class="scroll" href="#story"><i></i><span>아래로 걸어 보세요</span><kbd aria-hidden="true">↓</kbd></a>
@@ -143,6 +162,45 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 </div>
 </section>
 
+<section id="paths" class="chapter notes" aria-labelledby="notesTitle">
+<div class="notesBody">
+<div class="notesTop">
+<div>
+<p class="eyebrow"><b>旅</b> FIELD NOTES</p>
+<h2 id="notesTitle">길을 잘못 든 덕분에</h2>
+</div>
+<p>처음 보는 풍경을 만나기도 해요.<br> 지도에서 작은 표식을 골라 보세요.</p>
+</div>
+<div id="sheets" role="group" aria-label="여정 수첩의 세계 고르기"></div>
+<div class="spread">
+<div class="leftPage">
+<div class="sheetMat">
+<div class="plate" id="plate">
+<img id="survey" alt="" width="1740" height="1152" loading="lazy">
+<div class="fold" aria-hidden="true"></div>
+<svg id="threads" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+<div id="plot" role="group" aria-label="지도의 표식"></div>
+</div>
+</div>
+<div id="places" role="group" aria-label="장소 이름으로 고르기"></div>
+</div>
+<div class="rightPage">
+<div class="mounted">
+<button id="screen" aria-label="이 장면부터 트레일러 보기">
+<img id="memory" loading="lazy" width="1008" height="568" alt="">
+<span><svg aria-hidden="true"><use href="#playGlyph"/></svg>이 장면부터 보기</span>
+</button>
+<button id="unfold" aria-label="풍경을 크게 보기" aria-haspopup="dialog" aria-controls="landscape" title="풍경 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div>
+<div id="observation" aria-live="polite" aria-atomic="true">
+<div class="sceneMeta"><span id="where"></span><i></i><span id="at"></span></div>
+<h3 id="memoryTitle"></h3>
+<p id="memoryText"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="friends" class="friends chapter" aria-labelledby="who">
 <div class="castText">
 <p class="eyebrow"><b>人</b> TRAVELLERS</p>
@@ -159,7 +217,7 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 <figure id="viewer">
 <div id="orb" role="slider" aria-label="캐릭터 돌려보기. Enter 키로 인사할 수 있어요." aria-valuemin="0" aria-valuemax="47" aria-valuenow="0" tabindex="0">
 <div class="inkring"></div><div class="pool"></div>
-<img src="media/study/ink/00.webp?v=054" id="figure" draggable="false" loading="lazy" alt="삿갓을 쓴 여울">
+<img src="media/study/ink/00.webp?v=0100" id="figure" draggable="false" loading="lazy" alt="삿갓을 쓴 여울">
 </div>
 <figcaption class="turnbar">
 <button id="left" aria-label="왼쪽으로 돌리기"><svg><use href="#arrow"/></svg></button>
@@ -170,13 +228,26 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 </section>
 
 <section class="demo chapter" id="demo">
+<div class="horizon">
+<picture aria-hidden="true"><source media="(orientation:portrait)" srcset="media/tree/snow-p.webp"><img loading="lazy" alt="" src="media/tree/snow.webp"></picture>
+<div class="sidelights" aria-hidden="true"><i style="--x:55%;--y:55%;--delay:-0.00s"></i><i style="--x:15%;--y:39%;--delay:-0.71s"></i><i style="--x:68%;--y:23%;--delay:-1.42s"></i><i style="--x:31%;--y:82%;--delay:-2.13s"></i><i style="--x:88%;--y:67%;--delay:-2.84s"></i><i style="--x:54%;--y:8%;--delay:-3.55s"></i><i style="--x:77%;--y:75%;--delay:-4.26s"></i><i style="--x:37%;--y:37%;--delay:-4.97s"></i></div>
 <div class="demoCard">
-<p class="eyebrow">NOWHERE <i></i> DEMO</p>
-<h2>첫 나루에서 만나요.</h2>
-<p>산꼭대기가 섬이 된 날, 맞은편을 오가던 배가 끊겼습니다.<br>그런데도 건너편에서 발소리가 납니다.</p>
-<a href="https://github.com/hapre0701/nowhere-demo/releases/download/v0.5.4/NOWHERE_Windows.zip" class="paintBtn">Windows 데모 받기 <svg><use href="#down"/></svg></a>
-<small>Windows 64비트　·　ZIP 약 173 MB　·　v0.5.4</small>
-<div class="more"><button id="instructions">실행 방법과 조작법</button><button data-film>트레일러 다시 보기</button></div>
+<svg class="lastPage" aria-hidden="true" viewBox="0 0 304 40">
+  <path stroke="currentColor" stroke-width="1.2" fill="none" d="M0 28 Q22 29 45 20 T90 16 T135 25 T180 16"/>
+  <path stroke="currentColor" stroke-width="1.2" fill="none" stroke-dasharray="2 6" stroke-linecap="round" d="M180 16 Q200 8 228 20 T296 11"/>
+  <g transform="translate(6 28)"><circle r="5.5" fill="#0f3036" stroke="currentColor"/><path d="M0 -4 4 0 0 4 -4 0Z" fill="#76b4a6"/></g>
+  <g transform="translate(45 20)"><circle r="5.5" fill="#0f3036" stroke="currentColor"/><path d="M0 -4 4 0 0 4 -4 0Z" fill="#ffae49"/></g>
+  <g transform="translate(90 16)"><circle r="5.5" fill="#0f3036" stroke="currentColor"/><path d="M0 -4 4 0 0 4 -4 0Z" fill="#75dadb"/></g>
+  <g transform="translate(135 25)"><circle r="5.5" fill="#0f3036" stroke="currentColor"/><path d="M0 -4 4 0 0 4 -4 0Z" fill="#e99484"/></g>
+  <g transform="translate(180 16)"><circle r="9" fill="#0f3036" stroke="currentColor"/><path d="M0 -4 4 0 0 4 -4 0Z" fill="#d0f9ff"/></g>
+  <use href="#leaf" width="29" height="29" x="238" y="9" transform="rotate(21 251 26)"/>
+</svg>
+<h2>다섯 번째 나무 너머로</h2>
+<p>수첩의 마지막 장에 첫눈이 내렸어요.<br>영상에 스친 낯선 풍경은 여울과 직접 찾아보세요.</p>
+<a href="https://github.com/hapre0701/nowhere-demo/releases/download/v0.10.0/NOWHERE_Windows.zip" class="paintBtn">무료 Windows 데모 받기 <svg><use href="#down"/></svg></a>
+<small>Windows 64비트　·　ZIP 약 477 MB　·　v0.10.0</small>
+<div class="more"><button id="instructions">실행 방법과 조작법</button><button data-film="play">플레이 영상 보기</button></div>
+</div>
 </div>
 <div class="keepsake" id="keepsake">
 <canvas id="card" width="1500" height="1000" role="img" aria-label="오늘 걸은 길을 그린 엽서"></canvas>
@@ -198,15 +269,57 @@ d.classList.add('gated');setTimeout(function(){if(!window.nowhereReady)d.classLi
 <div id="trail" aria-hidden="true"><i></i></div>
 <canvas id="veil" aria-hidden="true"></canvas>
 <p id="toast" role="status" aria-live="polite"></p>
-<dialog id="film" aria-label="NOWHERE 공식 트레일러">
-<button class="close" aria-label="닫기" data-close>×</button>
-<video controls playsinline id="trailer" preload="none" src="media/nowhere.mp4" poster="media/trailer.webp" aria-label="다섯 그림을 걷는 여울 공식 트레일러, 1분 44초"></video>
-<p id="filmError" hidden>영상이 재생되지 않으면 <a href="media/nowhere.mp4">트레일러 파일 열기</a>를 눌러 보세요.</p>
+<dialog id="landscape" aria-labelledby="printTitle">
+<div class="mat">
+  <div class="printHead">
+    <p class="eyebrow"><img src="seal.svg" alt="">풍경첩 <i aria-hidden="true"></i><span id="printNumber"></span></p>
+    <div id="printIndex" role="group" aria-label="다른 세계의 첫 장면으로"></div>
+    <button class="close" aria-label="풍경첩 닫기" data-close>×</button>
+  </div>
+  <figure id="printMount">
+    <div id="printFrame">
+      <img id="printSmall" alt="" aria-hidden="true" draggable="false">
+      <img id="print" alt="" draggable="false">
+    </div>
+    <figcaption>
+      <div class="printTurn">
+        <button id="printBack" aria-label="이전 풍경"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div aria-live="polite" aria-atomic="true"><p id="printSite"></p><h2 id="printTitle"></h2></div>
+        <button id="printNext" aria-label="다음 풍경"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="printActions">
+        <button id="printCopy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13.7a4.4 4.4 0 0 0 6.2 0l4.1-4.1a4.4 4.4 0 0 0-6.2-6.2l-2.4 2.4M14 10.3a4.4 4.4 0 0 0-6.2 0l-4.1 4.1a4.4 4.4 0 0 0 6.2 6.2l2.4-2.4"/></svg><span role="status" id="copyLabel">주소 복사</span></button>
+        <button id="printPlay"><svg aria-hidden="true"><use href="#playGlyph"/></svg>여기서부터 재생</button>
+      </div>
+    </figcaption>
+  </figure>
+  <input id="manualCopy" type="text" readonly hidden aria-label="이 풍경의 주소">
+</div>
+</dialog>
+<dialog id="film" aria-label="NOWHERE 영상관">
+<div class="cinema">
+<div class="showing">
+<div id="versions" role="group" aria-label="영상 선택">
+<button data-cut="lanterns" aria-pressed="true">트레일러 <span>3:52</span></button>
+<button data-cut="play" aria-pressed="false">플레이 하이라이트 <span>1:00</span></button>
+</div>
+<button class="close" aria-label="영상 닫기" data-close>×</button>
+</div>
+<div class="filmstrip">
+<video controls playsinline id="trailer" preload="none" aria-label="NOWHERE 트레일러"></video>
+<div id="afterFilm" hidden>
+<p>그 너머의 길은<br>여울과 직접 걸어 보세요.</p>
+<div><a class="paintBtn" href="#demo" id="afterPlay">데모 받으러 가기 <svg aria-hidden="true"><use href="#down"/></svg></a>
+<button id="again">다시 보기</button></div>
+</div>
+</div>
+<p id="filmError" role="alert" hidden>재생이 멈췄어요. <a id="fileLink" href="media/nowhere.mp4?v=0100">영상 파일 열기</a></p>
+</div>
 </dialog>
 <dialog id="paper" aria-labelledby="paperTitle">
 <button class="close" aria-label="닫기" data-close>×</button>
 <div id="content"></div>
 </dialog>
-<noscript>그림을 돌려보거나 소리를 들으려면 자바스크립트를 켜 주세요. <a href="media/nowhere.mp4">트레일러 열기</a></noscript>
+<noscript>그림을 돌려보거나 소리를 들으려면 자바스크립트를 켜 주세요. <a href="media/nowhere.mp4?v=0100">트레일러 열기</a></noscript>
 </body>
 </html>

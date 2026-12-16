@@ -62,9 +62,7 @@ footer #credits,footer .toTop{display:inline-flex;align-items:center;min-height:
 @keyframes ring{0%,48%{transform:scale(.2);opacity:0}58%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
 .gateNote{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;align-items:center;font-size:14px;color:#35585a}
 .gateNote button{min-height:44px;padding:0 6px;color:#9c3220;font-weight:600;text-decoration:underline;text-underline-offset:5px}
-.gateDemo{position:absolute;top:16px;right:4.6%;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink)}
-.gateDemo svg{width:1.2em;height:1.2em}
-.gate-leave .gateText,.gate-leave .gateDemo{opacity:0;pointer-events:none}
+.gate-leave .gateText,.gate-leave .gateTop,.gate-leave .shore{opacity:0;pointer-events:none}
 .gate-leave .gateText{transform:translateY(-10px)}
 
 /* ---------- 표지: 새벽 나루의 물결 ---------- */
@@ -224,7 +222,6 @@ footer{flex-wrap:wrap;gap:2px 20px;font-size:13px}
 #atlas button{font-size:13px}
 #stamp,#album{font-size:13px}
 .demoCard small{white-space:normal}
-.gateDemo{font-size:13px}
 }
 @media(max-width:380px){
 #atlas button{font-size:13px}
