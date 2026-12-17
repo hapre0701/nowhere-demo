@@ -215,7 +215,7 @@ $('instructions').onclick = () => showPaper('첫걸음',
   '<p class="keys">이 홈페이지에서는　<kbd>↑</kbd><kbd>↓</kbd> 걷기　<kbd>←</kbd><kbd>→</kbd> 세계 바꾸기　<kbd>1</kbd>–<kbd>5</kbd> 그 세계로　<kbd>M</kbd> 소리</p>');
 const discord = '<button class="discord" data-discord aria-label="디스코드 아이디 harpe__ 복사하기"><svg aria-hidden="true"><use href="#discord"/></svg><span>harpe__</span></button>';
 $('credits').onclick = () => showPaper('제작 기록',
-  '<p>NOWHERE　·　여울이 걸어온 길<br>Windows 데모 0.10.0　/　Godot 4.7.2</p>' +
+  '<p>NOWHERE　·　여울이 걸어온 길<br>Windows 데모 0.10.1　/　Godot 4.7.2</p>' +
   '<dl class="makers"><dt>제작</dt><dd>하르페</dd><dt>디스코드</dt><dd>' + discord + '</dd></dl>' +
   '<p>풍경 영상과 인물 도감은 게임에서 직접 촬영했습니다. 표지에는 여울의 첫 나루를 상상해 그린 일러스트를 사용했습니다. 여울, 단추, 반달, 흰 순록, 눈토끼와 오리 가족은 Tripo로 입체화하고 게임 안에서 뼈대와 표정, 움직임을 다듬었습니다. 수첩의 지도는 게임 속 지형을 같은 위치에서 찍어 냈습니다.</p>' +
   '<p>이곳에서 듣는 다섯 세계의 주제곡은 하르페가 Suno를 활용해 만들었습니다. 데모 폴더의 SOUND.md에 환경음과 효과음을 만든 이들을 기록했습니다. 홈페이지에서도 같은 녹음으로 오리 울음, 종이, 물과 종소리를 들려드려요. <a href="media/sounds.txt">홈페이지의 CC0 효과음 출처</a></p>' +

@@ -1,10 +1,12 @@
 # NOWHERE · 여울이 걸어온 길
 
-[첫 나루로 가기](https://hapre0701.github.io/nowhere-demo/)　 [공식 트레일러](https://hapre0701.github.io/nowhere-demo/#trailer)　 [플레이 하이라이트](https://hapre0701.github.io/nowhere-demo/#play)　 [Windows 데모 받기](https://github.com/hapre0701/nowhere-demo/releases/download/v0.10.0/NOWHERE_Windows.zip)
+[첫 나루로 가기](https://hapre0701.github.io/nowhere-demo/)　 [공식 트레일러](https://hapre0701.github.io/nowhere-demo/#trailer)　 [플레이 하이라이트](https://hapre0701.github.io/nowhere-demo/#play)　 [Windows 데모 받기](https://github.com/hapre0701/nowhere-demo/releases/download/v0.10.1/NOWHERE_Windows.zip)
 
 아직 마르지 않은 먹 한 방울, 여울과 함께하는 싱글 플레이 탐험 어드벤처입니다. 첫 나루에서 뗏목을 젓고, 풍차 사이로 솟는 바람을 타 보세요. 어쩌면 길을 잘못 든 덕분에 처음 보는 풍경을 만날지도 몰라요.
 
-## 데모 0.10.0
+## 데모 0.10.1
+
+다섯 번째 나무 너머, 달빛이 비치는 마을과 축제의 풍경을 새로 다듬었어요. 물가를 따라 걷다 보면 꽃담에 앉은 까치와 매화, 불빛이 번지는 창호를 만날 수 있어요.
 
 [여정 수첩](https://hapre0701.github.io/nowhere-demo/#paths)에는 여운골에서 서리꽃 호수까지, 처음 다섯 세계의 지도를 펼쳐 두었어요. 영상에 나온 다른 풍경도 궁금하다면 서리꽃 호수에 첫눈이 내린 뒤 큰 나무를 다시 찾아가 보세요.
 
@@ -15,13 +17,13 @@
 
 ### Windows 64비트에서 시작하기
 
-[버전 기록과 ZIP 파일](https://github.com/hapre0701/nowhere-demo/releases/tag/v0.10.0)　·　약 477 MB　·　코드 서명이 없는 개발 중인 데모입니다.
+[버전 기록과 ZIP 파일](https://github.com/hapre0701/nowhere-demo/releases/tag/v0.10.1)　·　약 481 MB　·　코드 서명이 없는 개발 중인 데모입니다.
 
-새 폴더에 압축을 모두 풀고 **NOWHERE.exe**를 실행하세요. NOWHERE.pck는 바로 옆에 두세요. Godot을 따로 설치할 필요가 없습니다. 첫 실행은 셰이더 준비로 잠시 걸릴 수 있습니다. 이전 여정이 있으면 **이어서**를 선택하세요. **처음부터**를 고르고 초기화를 확인하면 저장된 여정이 지워집니다.
+새 폴더에 압축을 모두 풀고 **NOWHERE.exe**를 실행하세요. NOWHERE.pck는 바로 옆에 두세요. Godot을 따로 설치할 필요가 없습니다. 첫 실행은 셰이더 준비로 잠시 걸릴 수 있습니다. 같은 PC에 저장된 여정은 자동으로 이어집니다. **처음부터**를 고르고 초기화를 확인하면 저장된 여정이 지워집니다.
 
 자세한 조작법은 PLAY.txt, 소리 출처는 SOUND.md, 엔진과 라이브러리 정보는 GODOT.txt에 있습니다.
 
-SHA-256　`44b1125652fe108a9cbedcc4f91b529a0050b82b33fa933d1fcb51ece261b3ae`
+SHA-256　`d23cdb8549c620129fd48cea5a217475e9d9789f81e2054b4f19115e92f20b9e`
 
 ## 홈페이지
 
